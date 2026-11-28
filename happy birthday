@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Handwritten, Editorial Serif & Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FAF6F0',
+            card: '#FFFDF9',
+            sand: '#F1EAE0',
+            rosewood: '#B85D5B',
+            rosewoodDark: '#9A4947',
+            sage: '#6B8E78',
+            sageSoft: '#E3ECE6',
+            kraft: '#D8BFA4',
+            ink: '#2E2A27',
+            muted: '#6F6862',
+          },
+          fontFamily: {
+            hand: ['Caveat', 'cursive'],
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2E2A27;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-image:
+        radial-gradient(rgba(46, 42, 39, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(184, 93, 91, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      overflow-x: hidden;
+    }
+
+    /* Washi Tape Strip */
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 92px;
+      height: 22px;
+      background: rgba(216, 191, 164, 0.72);
+      border-left: 1px dashed rgba(46, 42, 39, 0.15);
+      border-right: 1px dashed rgba(46, 42, 39, 0.15);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .washi-sage {
+      background: rgba(107, 142, 120, 0.35);
+      transform: translateX(-50%) rotate(2.5deg);
+    }
+
+    .washi-rose {
+      background: rgba(184, 93, 91, 0.3);
+      transform: translateX(-50%) rotate(-1.5deg);
+    }
+
+    /* Gift Box Lid & Reveal Animations */
+    .gift-stage {
+      position: relative;
+      height: 290px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      perspective: 900px;
+    }
+
+    .gift-box-wrapper {
+      position: relative;
+      width: 176px;
+      height: 150px;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 15;
+    }
+
+    .gift-box-wrapper:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 192px;
+      height: 38px;
+      border-radius: 10px;
+      z-index: 25;
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.45s ease 0.15s;
+      box-shadow: 0 6px 14px rgba(46, 42, 39, 0.14);
+    }
+
+    .gift-base {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 176px;
+      height: 118px;
+      border-radius: 0 0 16px 16px;
+      z-index: 20;
+      transition: transform 0.6s ease 0.1s, opacity 0.45s ease 0.15s;
+      box-shadow: 0 12px 24px rgba(46, 42, 39, 0.12);
+    }
+
+    /* Opened State */
+    .box-opened .gift-lid {
+      transform: translateY(-85px) rotate(-14deg) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .box-opened .gift-base {
+      transform: translateY(35px) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .box-opened .gift-box-wrapper {
+      pointer-events: none;
+    }
+
+    .gift-reveal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(45px) scale(0.72);
+      pointer-events: none;
+      transition: transform 0.75s cubic-bezier(0.22, 1.28, 0.36, 1) 0.18s, opacity 0.55s ease 0.18s;
+      z-index: 10;
+    }
+
+    .box-opened .gift-reveal {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      z-index: 30;
+    }
+
+    /* Candle Flame Flicker */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.96; }
+      35% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+      70% { transform: scale(0.94, 1.06) rotate(-1deg); opacity: 0.9; }
+    }
+
+    .flame-active {
+      transform-origin: bottom center;
+      animation: flameFlicker 1.3s infinite ease-in-out;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .flame-out {
+      opacity: 0 !important;
+      transform: scale(0) !important;
+      animation: none !important;
+    }
+
+    /* Smoke Wisp */
+    @keyframes smokeDrift {
+      0% { opacity: 0.75; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.4); }
+    }
+
+    .smoke-puff {
+      opacity: 0;
+    }
+
+    .smoke-puff.rising {
+      animation: smokeDrift 1.4s ease-out forwards;
+    }
+
+    /* Gentle Bouquet Sway */
+    @keyframes bouquetFloat {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+
+    .bouquet-sway {
+      transform-origin: bottom center;
+      animation: bouquetFloat 4.2s ease-in-out infinite;
+    }
+
+    /* Envelope Sachet Pulse */
+    @keyframes sachetBob {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-5px) rotate(1deg); }
+    }
+
+    .sachet-bob {
+      animation: sachetBob 3.4s ease-in-out infinite;
+    }
+
+    /* 3D Flip Sticky Notes */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Vinyl Disc Spin */
+    @keyframes spinRecord {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .record-spinning {
+      animation: spinRecord 6s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-rosewood/20 selection:text-ink">
+
+  <!-- Confetti & Petal Canvas -->
+  <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-card text-sm px-5 py-2.5 rounded-full shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    <span id="toastMsg">Notification</span>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="text-center max-w-2xl mx-auto space-y-4">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-card border border-kraft/60 shadow-2xs text-xs font-semibold tracking-widest uppercase text-rosewood">
+        <span>November 30</span>
+        <span class="text-kraft">•</span>
+        <span>For My Favorite Person</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-ink tracking-tight leading-tight">
+        Happy Birthday, <span class="italic text-rosewood">my love</span>
+      </h1>
+
+      <p class="text-muted text-base sm:text-lg leading-relaxed max-w-xl mx-auto">
+        I put together a small scrapbook corner just for you today, my baby. Open each box below whenever you are ready.
+      </p>
+
+      <p class="font-hand text-2xl text-rosewood pt-1">
+        made with love, Clifford
+      </p>
+    </header>
+
+    <!-- ==================== SECTION 1: THREE INTERACTIVE GIFT BOXES ==================== -->
+    <section aria-labelledby="boxes-heading" class="space-y-6">
+      <div class="text-center">
+        <h2 id="boxes-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+          Three Little Surprises
+        </h2>
+        <p class="text-sm text-muted mt-1">Tap each box to open what is inside</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+
+        <!-- BOX 01: BIRTHDAY CAKE -->
+        <article id="boxCard1" class="relative bg-card border border-kraft/50 rounded-3xl p-6 shadow-sm flex flex-col justify-between text-center">
+          <div class="washi-tape"></div>
+
+          <div class="flex items-center justify-between text-xs font-medium text-muted">
+            <span class="px-2.5 py-1 rounded-full bg-sand text-ink">Box 01</span>
+            <span id="status1" class="text-rosewood font-semibold">Tap to open</span>
+          </div>
+
+          <div class="gift-stage my-2">
+            <!-- Closed Gift Box -->
+            <div id="triggerBox1" role="button" tabindex="0" aria-label="Open Birthday Cake Box" class="gift-box-wrapper">
+              <!-- Lid -->
+              <div class="gift-lid bg-rosewood flex items-center justify-center">
+                <div class="w-7 h-full bg-kraft"></div>
+                <!-- Bow -->
+                <div class="absolute -top-4 flex items-center justify-center">
+                  <span class="w-6 h-4 rounded-full border-4 border-kraft -mr-1 rotate-[-18deg]"></span>
+                  <span class="w-3 h-3 rounded-full bg-kraft z-10"></span>
+                  <span class="w-6 h-4 rounded-full border-4 border-kraft -ml-1 rotate-[18deg]"></span>
+                </div>
+              </div>
+              <!-- Base -->
+              <div class="gift-base bg-[#C96B69] flex items-center justify-center">
+                <div class="w-7 h-full bg-kraft"></div>
+                <span class="absolute bottom-3 bg-card/90 text-ink text-xs font-semibold px-3 py-1 rounded-full shadow-2xs">
+                  Open Cake
+                </span>
+              </div>
+            </div>
+
+            <!-- Revealed 2-Tier Strawberry & Cream Cake -->
+            <div id="reveal1" class="gift-reveal">
+              <div id="cakeInteractive" role="button" tabindex="0" aria-label="Blow out birthday candles" class="cursor-pointer group flex flex-col items-center">
+                <svg viewBox="0 0 240 220" class="w-52 h-48 drop-shadow-sm overflow-visible">
+                  <!-- Cake Stand -->
+                  <ellipse cx="120" cy="204" rx="84" ry="10" fill="#E6D7C5" />
+                  <rect x="108" y="186" width="24" height="18" rx="4" fill="#D8BFA4" />
+                  <ellipse cx="120" cy="186" rx="92" ry="11" fill="#FFFDF9" stroke="#E6D7C5" stroke-width="2" />
+
+                  <!-- Bottom Tier -->
+                  <rect x="44" y="136" width="152" height="50" rx="12" fill="#F5D5D0" />
+                  <!-- Cream Drip Bottom -->
+                  <path d="M44 146 Q56 158 68 147 Q80 160 92 146 Q105 159 120 147 Q135 160 148 146 Q162 158 174 147 Q185 156 196 146 L196 140 Q196 134 188 134 L52 134 Q44 134 44 140 Z" fill="#FFFDF9" />
+                  <!-- Strawberry Slices on Bottom Tier -->
+                  <circle cx="72" cy="167" r="5" fill="#B85D5B" />
+                  <circle cx="104" cy="169" r="5" fill="#B85D5B" />
+                  <circle cx="136" cy="169" r="5" fill="#B85D5B" />
+                  <circle cx="168" cy="167" r="5" fill="#B85D5B" />
+
+                  <!-- Top Tier -->
+                  <rect x="68" y="92" width="104" height="44" rx="10" fill="#E9B7B2" />
+                  <!-- Cream Drip Top -->
+                  <path d="M68 101 Q78 112 88 102 Q98 114 108 101 Q120 113 132 101 Q142 114 152 102 Q162 112 172 101 L172 96 Q172 90 164 90 L76 90 Q68 90 68 96 Z" fill="#FFFDF9" />
+
+                  <!-- Whole Strawberries on Top -->
+                  <g transform="translate(82, 82)">
+                    <path d="M6 0 C11 0 13 6 6 12 C-1 6 1 0 6 0 Z" fill="#B85D5B" />
+                    <path d="M2 1 L6 3 L10 1" stroke="#6B8E78" stroke-width="2" fill="none" stroke-linecap="round" />
+                  </g>
+                  <g transform="translate(146, 82)">
+                    <path d="M6 0 C11 0 13 6 6 12 C-1 6 1 0 6 0 Z" fill="#B85D5B" />
+                    <path d="M2 1 L6 3 L10 1" stroke="#6B8E78" stroke-width="2" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Three Birthday Candles -->
+                  <!-- Left Candle -->
+                  <rect x="96" y="62" width="7" height="28" rx="3" fill="#FFFDF9" stroke="#D8BFA4" stroke-width="1.5" />
+                  <line x1="96" y1="69" x2="103" y2="73" stroke="#B85D5B" stroke-width="2" />
+                  <line x1="96" y1="77" x2="103" y2="81" stroke="#B85D5B" stroke-width="2" />
+                  <path id="flame1" class="flame-active" d="M99.5 44 C104 51 104 57 99.5 59 C95 57 95 51 99.5 44 Z" fill="#F59E0B" />
+                  <circle id="smoke1" class="smoke-puff" cx="99.5" cy="48" r="4" fill="#9CA3AF" />
+
+                  <!-- Center Candle -->
+                  <rect x="116.5" y="56" width="7" height="34" rx="3" fill="#FFFDF9" stroke="#D8BFA4" stroke-width="1.5" />
+                  <line x1="116.5" y1="64" x2="123.5" y2="68" stroke="#6B8E78" stroke-width="2" />
+                  <line x1="116.5" y1="73" x2="123.5" y2="77" stroke="#6B8E78" stroke-width="2" />
+                  <line x1="116.5" y1="82" x2="123.5" y2="86" stroke="#6B8E78" stroke-width="2" />
+                  <path id="flame2" class="flame-active" d="M120 38 C124.5 45 124.5 51 120 53 C115.5 51 115.5 45 120 38 Z" fill="#F59E0B" />
+                  <circle id="smoke2" class="smoke-puff" cx="120" cy="42" r="4" fill="#9CA3AF" />
+
+                  <!-- Right Candle -->
+                  <rect x="137" y="62" width="7" height="28" rx="3" fill="#FFFDF9" stroke="#D8BFA4" stroke-width="1.5" />
+                  <line x1="137" y1="69" x2="144" y2="73" stroke="#B85D5B" stroke-width="2" />
+                  <line x1="137" y1="77" x2="144" y2="81" stroke="#B85D5B" stroke-width="2" />
+                  <path id="flame3" class="flame-active" d="M140.5 44 C145 51 145 57 140.5 59 C136 57 136 51 140.5 44 Z" fill="#F59E0B" />
+                  <circle id="smoke3" class="smoke-puff" cx="140.5" cy="48" r="4" fill="#9CA3AF" />
+                </svg>
+
+                <button id="blowCandlesBtn" type="button" class="mt-1 px-4 py-1.5 rounded-full bg-rosewood text-card text-xs font-semibold shadow-2xs hover:bg-rosewoodDark transition">
+                  Make a wish & blow candles
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-sand">
+            <h3 class="font-serif text-lg font-semibold text-ink">Birthday Cake</h3>
+            <p id="caption1" class="text-xs text-muted mt-0.5">A sweet slice for the birthday girl</p>
+          </div>
+        </article>
+
+        <!-- BOX 02: ONE BIG BOUQUET -->
+        <article id="boxCard2" class="relative bg-card border border-kraft/50 rounded-3xl p-6 shadow-sm flex flex-col justify-between text-center">
+          <div class="washi-tape washi-sage"></div>
+
+          <div class="flex items-center justify-between text-xs font-medium text-muted">
+            <span class="px-2.5 py-1 rounded-full bg-sageSoft text-ink">Box 02</span>
+            <span id="status2" class="text-sage font-semibold">Tap to open</span>
+          </div>
+
+          <div class="gift-stage my-2">
+            <!-- Closed Gift Box -->
+            <div id="triggerBox2" role="button" tabindex="0" aria-label="Open Big Bouquet Box" class="gift-box-wrapper">
+              <div class="gift-lid bg-sage flex items-center justify-center">
+                <div class="w-7 h-full bg-linen"></div>
+                <div class="absolute -top-4 flex items-center justify-center">
+                  <span class="w-6 h-4 rounded-full border-4 border-linen -mr-1 rotate-[-18deg]"></span>
+                  <span class="w-3 h-3 rounded-full bg-linen z-10"></span>
+                  <span class="w-6 h-4 rounded-full border-4 border-linen -ml-1 rotate-[18deg]"></span>
+                </div>
+              </div>
+              <div class="gift-base bg-[#7D9F8A] flex items-center justify-center">
+                <div class="w-7 h-full bg-linen"></div>
+                <span class="absolute bottom-3 bg-card/90 text-ink text-xs font-semibold px-3 py-1 rounded-full shadow-2xs">
+                  Open Bouquet
+                </span>
+              </div>
+            </div>
+
+            <!-- Revealed Large Lush Bouquet -->
+            <div id="reveal2" class="gift-reveal">
+              <div id="bouquetInteractive" role="button" tabindex="0" aria-label="Shower flower petals" class="cursor-pointer bouquet-sway flex flex-col items-center">
+                <svg viewBox="0 0 260 245" class="w-56 h-52 drop-shadow-sm overflow-visible">
+                  <!-- Kraft Paper Back Cone -->
+                  <path d="M52 104 L130 232 L208 104 Q130 74 52 104 Z" fill="#C9AB8B" />
+                  <path d="M64 110 L130 232 L196 110 Q130 84 64 110 Z" fill="#DFC7AD" />
+
+                  <!-- Lush Eucalyptus & Sage Leaves -->
+                  <g fill="#5F826C">
+                    <ellipse cx="64" cy="96" rx="18" ry="9" transform="rotate(-35 64 96)" />
+                    <ellipse cx="196" cy="96" rx="18" ry="9" transform="rotate(35 196 96)" />
+                    <ellipse cx="86" cy="64" rx="17" ry="8" transform="rotate(-20 86 64)" />
+                    <ellipse cx="174" cy="64" rx="17" ry="8" transform="rotate(20 174 64)" />
+                    <ellipse cx="130" cy="48" rx="16" ry="8" transform="rotate(90 130 48)" />
+                  </g>
+                  <g fill="#7FA18C">
+                    <ellipse cx="52" cy="116" rx="15" ry="7" transform="rotate(-50 52 116)" />
+                    <ellipse cx="208" cy="116" rx="15" ry="7" transform="rotate(50 208 116)" />
+                    <ellipse cx="108" cy="54" rx="14" ry="7" transform="rotate(-12 108 54)" />
+                    <ellipse cx="152" cy="54" rx="14" ry="7" transform="rotate(12 152 54)" />
+                  </g>
+
+                  <!-- Baby's Breath Clusters -->
+                  <g fill="#FFFDF9">
+                    <circle cx="76" cy="82" r="4" />
+                    <circle cx="84" cy="76" r="3.5" />
+                    <circle cx="70" cy="90" r="3" />
+                    <circle cx="184" cy="82" r="4" />
+                    <circle cx="176" cy="76" r="3.5" />
+                    <circle cx="190" cy="90" r="3" />
+                    <circle cx="118" cy="64" r="3.5" />
+                    <circle cx="142" cy="64" r="3.5" />
+                  </g>
+
+                  <!-- Back Row Peonies & Roses -->
+                  <g>
+                    <!-- Left Blush Peony -->
+                    <circle cx="92" cy="94" r="24" fill="#E8B4B2" />
+                    <circle cx="92" cy="94" r="16" fill="#F3CCC9" />
+                    <path d="M84 94 Q92 84 100 94 Q92 102 84 94" fill="#D99896" />
+
+                    <!-- Right Blush Peony -->
+                    <circle cx="168" cy="94" r="24" fill="#E8B4B2" />
+                    <circle cx="168" cy="94" r="16" fill="#F3CCC9" />
+                    <path d="M160 94 Q168 84 176 94 Q168 102 160 94" fill="#D99896" />
+
+                    <!-- Top Center Rosewood -->
+                    <circle cx="130" cy="78" r="23" fill="#B85D5B" />
+                    <circle cx="130" cy="78" r="15" fill="#CC7371" />
+                    <path d="M123 78 C126 71 135 72 136 78 C137 84 127 86 125 80" stroke="#964240" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Front Hero Blooms -->
+                  <g>
+                    <!-- Center Big Rosewood -->
+                    <circle cx="130" cy="112" r="28" fill="#A94E4C" />
+                    <circle cx="130" cy="112" r="19" fill="#C46866" />
+                    <circle cx="130" cy="112" r="11" fill="#DA8583" />
+                    <path d="M124 111 C128 104 137 106 137 113 C136 120 125 120 124 113" stroke="#8A3937" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+                    <!-- Front Left Cream Rose -->
+                    <circle cx="90" cy="122" r="22" fill="#F7EAD9" />
+                    <circle cx="90" cy="122" r="14" fill="#FFF7EC" />
+                    <path d="M85 121 C88 116 95 117 95 122 C95 127 87 128 86 123" stroke="#D8BFA4" stroke-width="2" fill="none" stroke-linecap="round" />
+
+                    <!-- Front Right Cream Rose -->
+                    <circle cx="170" cy="122" r="22" fill="#F7EAD9" />
+                    <circle cx="170" cy="122" r="14" fill="#FFF7EC" />
+                    <path d="M165 121 C168 116 175 117 175 122 C175 127 167 128 166 123" stroke="#D8BFA4" stroke-width="2" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Kraft Paper Front Wrap Fold -->
+                  <path d="M68 134 L130 232 L192 134 Q130 156 68 134 Z" fill="#D8BFA4" />
+                  <path d="M130 145 L130 232 L192 134 Q162 146 130 145 Z" fill="#CBB092" />
+
+                  <!-- Rosewood Ribbon & Bow -->
+                  <path d="M104 182 Q130 192 156 182" stroke="#B85D5B" stroke-width="8" stroke-linecap="round" fill="none" />
+                  <path d="M130 186 L112 216" stroke="#B85D5B" stroke-width="5" stroke-linecap="round" />
+                  <path d="M130 186 L148 216" stroke="#B85D5B" stroke-width="5" stroke-linecap="round" />
+                  <ellipse cx="118" cy="182" rx="12" ry="7" transform="rotate(-22 118 182)" fill="#C96B69" />
+                  <ellipse cx="142" cy="182" rx="12" ry="7" transform="rotate(22 142 182)" fill="#C96B69" />
+                  <circle cx="130" cy="184" r="5" fill="#9A4947" />
+                </svg>
+
+                <span class="mt-1 px-3.5 py-1 rounded-full bg-sageSoft text-ink text-xs font-medium">
+                  Tap bouquet for falling petals
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-sand">
+            <h3 class="font-serif text-lg font-semibold text-ink">One Big Bouquet</h3>
+            <p id="caption2" class="text-xs text-muted mt-0.5">Flowers that never wilt, just for you</p>
+          </div>
+        </article>
+
+        <!-- BOX 03: LOVE LETTER (TWO-STEP REVEAL) -->
+        <article id="boxCard3" class="relative bg-card border border-kraft/50 rounded-3xl p-6 shadow-sm flex flex-col justify-between text-center">
+          <div class="washi-tape washi-rose"></div>
+
+          <div class="flex items-center justify-between text-xs font-medium text-muted">
+            <span class="px-2.5 py-1 rounded-full bg-sand text-ink">Box 03</span>
+            <span id="status3" class="text-rosewood font-semibold">Tap to open</span>
+          </div>
+
+          <div class="gift-stage my-2">
+            <!-- Closed Gift Box -->
+            <div id="triggerBox3" role="button" tabindex="0" aria-label="Open Love Letter Box" class="gift-box-wrapper">
+              <div class="gift-lid bg-kraft flex items-center justify-center">
+                <div class="w-7 h-full bg-rosewood"></div>
+                <div class="absolute -top-4 flex items-center justify-center">
+                  <span class="w-6 h-4 rounded-full border-4 border-rosewood -mr-1 rotate-[-18deg]"></span>
+                  <span class="w-3 h-3 rounded-full bg-rosewood z-10"></span>
+                  <span class="w-6 h-4 rounded-full border-4 border-rosewood -ml-1 rotate-[18deg]"></span>
+                </div>
+              </div>
+              <div class="gift-base bg-[#E2CCB3] flex items-center justify-center">
+                <div class="w-7 h-full bg-rosewood"></div>
+                <span class="absolute bottom-3 bg-card/90 text-ink text-xs font-semibold px-3 py-1 rounded-full shadow-2xs">
+                  Open Letter Box
+                </span>
+              </div>
+            </div>
+
+            <!-- Revealed Sealed Letter Sachet (Click to Read Letter) -->
+            <div id="reveal3" class="gift-reveal">
+              <button id="openLetterSachetBtn" type="button" class="sachet-bob group cursor-pointer flex flex-col items-center focus:outline-none">
+                <div class="relative w-52 h-36 bg-[#F6EFE6] border-2 border-kraft rounded-2xl shadow-md flex flex-col items-center justify-center p-4 transition-transform group-hover:scale-105">
+                  <!-- Envelope Flap Lines -->
+                  <svg viewBox="0 0 208 144" class="absolute inset-0 w-full h-full pointer-events-none">
+                    <path d="M4 6 L104 78 L204 6" fill="none" stroke="#D8BFA4" stroke-width="2" />
+                    <path d="M4 138 L78 74 M204 138 L130 74" fill="none" stroke="#E5D3BE" stroke-width="1.5" />
+                  </svg>
+                  <!-- Wax Seal -->
+                  <div class="w-12 h-12 rounded-full bg-rosewood text-card flex items-center justify-center shadow-sm z-10 border-2 border-rosewoodDark">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                  </div>
+                  <span class="mt-2 font-hand text-xl text-ink z-10">for my love</span>
+                </div>
+                <span class="mt-3 px-4 py-1.5 rounded-full bg-rosewood text-card text-xs font-semibold shadow-2xs group-hover:bg-rosewoodDark transition">
+                  Tap letter to read
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-sand">
+            <h3 class="font-serif text-lg font-semibold text-ink">A Note For You</h3>
+            <p id="caption3" class="text-xs text-muted mt-0.5">Open the box, then tap the envelope inside</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: POLAROID PHOTO GALLERY ==================== -->
+    <section aria-labelledby="photos-heading" class="space-y-8">
+      <div class="text-center max-w-xl mx-auto">
+        <span class="font-hand text-2xl text-rosewood">snapshots of us</span>
+        <h2 id="photos-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+          Favorite Frames
+        </h2>
+        <p class="text-sm text-muted mt-1">
+          A few of my favorite pictures of you and the two of us together.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-8">
+        <!-- Polaroid 1: photo1.jpg -->
+        <figure class="relative bg-card p-3.5 pb-6 rounded-2xl border border-kraft/50 shadow-sm sm:-rotate-1 hover:rotate-0 transition-transform duration-300">
+          <div class="washi-tape"></div>
+          <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-sand flex items-center justify-center">
+            <img
+              src="photo1.jpg"
+              alt="Shella solo portrait"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden p-5 text-center space-y-2">
+              <p class="font-hand text-2xl text-rosewood">photo1.jpg</p>
+              <p class="text-xs text-muted leading-relaxed">
+                Place <code class="bg-card px-1.5 py-0.5 rounded border border-kraft/50">photo1.jpg</code> in the same folder as <code class="bg-card px-1.5 py-0.5 rounded border border-kraft/50">index.html</code> and it will appear here automatically.
+              </p>
+            </div>
+          </div>
+          <figcaption class="mt-4 text-center font-hand text-2xl text-ink px-2">
+            literally the prettiest girl i know
+          </figcaption>
+        </figure>
+
+        <!-- Polaroid 2: photo2.jpg -->
+        <figure class="relative bg-card p-3.5 pb-6 rounded-2xl border border-kraft/50 shadow-sm sm:rotate-1 hover:rotate-0 transition-transform duration-300">
+          <div class="washi-tape washi-sage"></div>
+          <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-sand flex items-center justify-center">
+            <img
+              src="photo2.jpg"
+              alt="Shella candid photo"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden p-5 text-center space-y-2">
+              <p class="font-hand text-2xl text-sage">photo2.jpg</p>
+              <p class="text-xs text-muted leading-relaxed">
+                Place <code class="bg-card px-1.5 py-0.5 rounded border border-kraft/50">photo2.jpg</code> in the same folder as <code class="bg-card px-1.5 py-0.5 rounded border border-kraft/50">index.html</code> and it will appear here automatically.
+              </p>
+            </div>
+          </div>
+          <figcaption class="mt-4 text-center font-hand text-2xl text-ink px-2">
+            how are you effortlessly this gorgeous
+          </figcaption>
+        </figure>
+
+        <!-- Polaroid 3: photo3.jpg -->
+        <figure class="relative bg-card p-3.5 pb-6 rounded-2xl border border-kraft/50 shadow-sm sm:-rotate-1 hover:rotate-0 transition-transform duration-300">
+          <div class="washi-tape washi-rose"></div>
+          <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-sand flex items-center justify-center">
+            <img
+              src="photo3.jpg"
+              alt="Clifford and Shella together"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden p-5 text-center space-y-2">
+              <p class="font-hand text-2xl text-rosewood">photo3.jpg</p>
+              <p class="text-xs text-muted leading-relaxed">
+                Place <code class="bg-card px-1.5 py-0.5 rounded border border-kraft/50">photo3.jpg</code> in the same folder as <code class="bg-card px-1.5 py-0.5 rounded border border-kraft/50">index.html</code> and it will appear here automatically.
+              </p>
+            </div>
+          </div>
+          <figcaption class="mt-4 text-center font-hand text-2xl text-ink px-2">
+            my favorite duo, on and off ML
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: LITTLE THINGS I APPRECIATE (4 FLIP STICKY NOTES) ==================== -->
+    <section aria-labelledby="notes-heading" class="space-y-8">
+      <div class="text-center max-w-xl mx-auto">
+        <span class="font-hand text-2xl text-sage">tap each sticky note to flip</span>
+        <h2 id="notes-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+          Little Things I Appreciate
+        </h2>
+        <p class="text-sm text-muted mt-1">
+          Just a few small reminders of why I adore you so much, my baby.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Note 1 -->
+        <div class="flip-card h-52" role="button" tabindex="0" aria-label="Sticky note 1: Your funny jokes">
+          <div class="flip-card-inner">
+            <div class="flip-face bg-[#FDF3E3] border border-[#EAD5B5] p-6 shadow-sm flex flex-col justify-between">
+              <span class="text-xs uppercase tracking-wider font-semibold text-rosewood">Note 01</span>
+              <h3 class="font-serif text-xl font-semibold text-ink">Your funny jokes</h3>
+              <span class="font-hand text-lg text-muted">tap to flip</span>
+            </div>
+            <div class="flip-face flip-back bg-card border border-[#EAD5B5] p-6 shadow-sm flex flex-col justify-center text-center">
+              <p class="text-sm text-ink leading-relaxed">
+                Your humor is unmatched. No matter how tired or stressed I am, your jokes and random witty replies always make me laugh.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note 2 -->
+        <div class="flip-card h-52" role="button" tabindex="0" aria-label="Sticky note 2: Your smile">
+          <div class="flip-card-inner">
+            <div class="flip-face bg-[#F9EAEA] border border-[#EBCACA] p-6 shadow-sm flex flex-col justify-between">
+              <span class="text-xs uppercase tracking-wider font-semibold text-rosewood">Note 02</span>
+              <h3 class="font-serif text-xl font-semibold text-ink">Your smile</h3>
+              <span class="font-hand text-lg text-muted">tap to flip</span>
+            </div>
+            <div class="flip-face flip-back bg-card border border-[#EBCACA] p-6 shadow-sm flex flex-col justify-center text-center">
+              <p class="text-sm text-ink leading-relaxed">
+                Seeing you smile instantly makes my whole day lighter. Never stop smiling like that, my love.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note 3 -->
+        <div class="flip-card h-52" role="button" tabindex="0" aria-label="Sticky note 3: Your selflessness towards me">
+          <div class="flip-card-inner">
+            <div class="flip-face bg-sageSoft border border-[#C7D9CE] p-6 shadow-sm flex flex-col justify-between">
+              <span class="text-xs uppercase tracking-wider font-semibold text-sage">Note 03</span>
+              <h3 class="font-serif text-xl font-semibold text-ink">Your selflessness towards me</h3>
+              <span class="font-hand text-lg text-muted">tap to flip</span>
+            </div>
+            <div class="flip-face flip-back bg-card border border-[#C7D9CE] p-6 shadow-sm flex flex-col justify-center text-center">
+              <p class="text-sm text-ink leading-relaxed">
+                You are always so patient, caring, and understanding with me, especially with my messed up sleeping schedule.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note 4 -->
+        <div class="flip-card h-52" role="button" tabindex="0" aria-label="Sticky note 4: Everything about you">
+          <div class="flip-card-inner">
+            <div class="flip-face bg-[#F4EFE9] border border-kraft/70 p-6 shadow-sm flex flex-col justify-between">
+              <span class="text-xs uppercase tracking-wider font-semibold text-ink">Note 04</span>
+              <h3 class="font-serif text-xl font-semibold text-ink">Everything about you</h3>
+              <span class="font-hand text-lg text-muted">tap to flip</span>
+            </div>
+            <div class="flip-face flip-back bg-card border border-kraft/70 p-6 shadow-sm flex flex-col justify-center text-center">
+              <p class="text-sm text-ink leading-relaxed">
+                From the way you listen to my chika to how fun our ML games are, I genuinely love every little detail that makes you who you are.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: OUR SCRAPBOOK PLAYLIST ==================== -->
+    <section aria-labelledby="playlist-heading" class="space-y-8">
+      <div class="text-center max-w-xl mx-auto">
+        <span class="font-hand text-2xl text-rosewood">songs that remind me of you</span>
+        <h2 id="playlist-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+          Our Scrapbook Playlist
+        </h2>
+        <p class="text-sm text-muted mt-1">
+          Press play on any track below while reading through the page.
+        </p>
+      </div>
+
+      <div id="playlistContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Rendered cleanly by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: MINI 3-QUESTION QUIZ ==================== -->
+    <section aria-labelledby="quiz-heading" class="max-w-2xl mx-auto">
+      <div class="relative bg-card border border-kraft/60 rounded-3xl p-6 sm:p-9 shadow-sm space-y-6">
+        <div class="washi-tape"></div>
+
+        <div class="text-center space-y-1">
+          <span class="font-hand text-2xl text-sage">quick little game</span>
+          <h2 id="quiz-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+            How Well Do You Know Us?
+          </h2>
+          <p class="text-sm text-muted">
+            Three questions for you, my love. Let us see what you pick.
+          </p>
+        </div>
+
+        <div id="quizContainer" class="space-y-6">
+          <!-- Questions rendered by JS -->
+        </div>
+
+        <div id="quizFinalBanner" class="hidden bg-sageSoft/80 border border-sage/30 rounded-2xl p-5 text-center space-y-2">
+          <p class="font-serif text-xl font-semibold text-ink">
+            You finished all three, my baby!
+          </p>
+          <p class="text-sm text-ink/90 leading-relaxed">
+            Happy Birthday again, my love. Thank you for being my favorite duo, my best listener, and my happiest place.
+          </p>
+          <button id="resetQuizBtn" type="button" class="mt-2 px-4 py-1.5 rounded-full bg-card border border-sage/40 text-xs font-semibold text-ink hover:bg-linen transition">
+            Play again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pt-4 pb-8 text-xs text-muted space-y-1">
+      <p class="font-hand text-2xl text-rosewood">Happy Birthday, my love • November 30</p>
+      <p>Made by Clifford</p>
+    </footer>
+
+  </div>
+
+  <!-- ==================== UNFOLDED LETTER MODAL ==================== -->
+  <div id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle" class="fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="letterSheet" class="relative w-full max-w-xl max-h-[88vh] overflow-y-auto bg-[#FFFDF9] border border-kraft rounded-3xl p-6 sm:p-10 shadow-2xl transform scale-95 translate-y-4 transition-all duration-300">
+      <div class="washi-tape washi-rose"></div>
+
+      <div class="flex items-start justify-between gap-4 border-b border-sand pb-4 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-rosewood">November 30</span>
+          <h2 id="letterModalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-1">
+            Happy birthday, Shella, my love.
+          </h2>
+        </div>
+        <button id="closeLetterBtn" type="button" aria-label="Close letter" class="p-2 rounded-full bg-sand hover:bg-kraft/50 text-ink transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-ink/90 text-sm sm:text-base leading-relaxed">
+        <p>
+          I wanted to write a small note for your special day, my baby, because you honestly deserve to know how much I appreciate you.
+        </p>
+
+        <p>
+          First, thank you for always understanding my messed up sleeping schedule. I know my hours are all over the place, and the fact that you are always patient with me and never make me feel bad about it means more to me than you know.
+        </p>
+
+        <p>
+          I also love every single time we play ML together. Even when we end up on a lose streak, it is still genuinely fun for me simply because I am playing with you, my love.
+        </p>
+
+        <p>
+          Thank you too for always listening whenever I share my random chika, tea, or stories. You are such a good listener and responder, and you never make me feel like I am talking to a wall. On top of that, I love how you always make me laugh with your creative jokes and funny responses.
+        </p>
+
+        <p>
+          I hope today brings you so much happiness, good food, and all the love you deserve, my baby. Enjoy your day to the fullest.
+        </p>
+
+        <div class="pt-4 border-t border-sand flex items-center justify-between">
+          <div>
+            <p class="text-xs text-muted">Always cheering for you,</p>
+            <p class="font-hand text-3xl text-rosewood">Clifford</p>
+          </div>
+          <button id="doneReadingBtn" type="button" class="px-5 py-2 rounded-full bg-rosewood text-card text-xs font-semibold hover:bg-rosewoodDark transition">
+            Keep note safe
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ---------- Toast Helper ---------- */
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      let toastTimeout = null;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        }, 2800);
+      }
+
+      /* ---------- Confetti & Petal Canvas ---------- */
+      const fxCanvas = document.getElementById('fxCanvas');
+      const ctx = fxCanvas.getContext('2d');
+      let particles = [];
+      let animFrameId = null;
+
+      function resizeCanvas() {
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchParticles(originX, originY, mode = 'confetti') {
+        const colors = mode === 'petals'
+          ? ['#B85D5B', '#E8B4B2', '#F3CCC9', '#D8BFA4', '#6B8E78']
+          : ['#B85D5B', '#6B8E78', '#D8BFA4', '#F59E0B', '#E8B4B2'];
+        const count = mode === 'petals' ? 42 : 55;
+
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 5.5 + 2;
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (mode === 'petals' ? 1.5 : 3.2),
+            size: Math.random() * 6 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 8,
+            gravity: mode === 'petals' ? 0.08 : 0.16,
+            drag: 0.985,
+            alpha: 1,
+            isPetal: mode === 'petals'
+          });
+        }
+
+        if (!animFrameId) {
+          animateParticles();
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+        particles.forEach((p) => {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotSpeed;
+          p.alpha -= 0.009;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+
+          if (p.isPetal) {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+          }
+
+          ctx.restore();
+        });
+
+        particles = particles.filter((p) => p.alpha > 0 && p.y < fxCanvas.height + 30);
+
+        if (particles.length > 0) {
+          animFrameId = requestAnimationFrame(animateParticles);
+        } else {
+          animFrameId = null;
+        }
+      }
+
+      /* ---------- Box 01: Cake Box & Candles ---------- */
+      const boxCard1 = document.getElementById('boxCard1');
+      const triggerBox1 = document.getElementById('triggerBox1');
+      const status1 = document.getElementById('status1');
+      const caption1 = document.getElementById('caption1');
+      const cakeInteractive = document.getElementById('cakeInteractive');
+      const blowCandlesBtn = document.getElementById('blowCandlesBtn');
+      const flames = [
+        document.getElementById('flame1'),
+        document.getElementById('flame2'),
+        document.getElementById('flame3'),
+      ];
+      const smokes = [
+        document.getElementById('smoke1'),
+        document.getElementById('smoke2'),
+        document.getElementById('smoke3'),
+      ];
+
+      let box1Opened = false;
+      let candlesBlown = false;
+
+      function openBox1() {
+        if (box1Opened) return;
+        box1Opened = true;
+        boxCard1.classList.add('box-opened');
+        status1.textContent = 'Opened';
+        caption1.textContent = 'Tap the cake or button to blow out the candles';
+        const rect = boxCard1.getBoundingClientRect();
+        launchParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 'confetti');
+      }
+
+      triggerBox1.addEventListener('click', openBox1);
+      triggerBox1.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openBox1();
+        }
+      });
+
+      function toggleCandles(e) {
+        if (e) e.stopPropagation();
+        if (!candlesBlown) {
+          candlesBlown = true;
+          flames.forEach((f) => f.classList.add('flame-out'));
+          smokes.forEach((s) => {
+            s.classList.remove('rising');
+            void s.offsetWidth;
+            s.classList.add('rising');
+          });
+          blowCandlesBtn.textContent = 'Relight candles';
+          caption1.textContent = 'Wish made! Happy birthday, my baby';
+          const rect = cakeInteractive.getBoundingClientRect();
+          launchParticles(rect.left + rect.width / 2, rect.top + 60, 'confetti');
+          showToast('May all your birthday wishes come true, my love');
+        } else {
+          candlesBlown = false;
+          flames.forEach((f) => f.classList.remove('flame-out'));
+          blowCandlesBtn.textContent = 'Make a wish & blow candles';
+          caption1.textContent = 'Make another wish whenever you want';
+        }
+      }
+
+      cakeInteractive.addEventListener('click', toggleCandles);
+      blowCandlesBtn.addEventListener('click', toggleCandles);
+
+      /* ---------- Box 02: One Big Bouquet ---------- */
+      const boxCard2 = document.getElementById('boxCard2');
+      const triggerBox2 = document.getElementById('triggerBox2');
+      const status2 = document.getElementById('status2');
+      const caption2 = document.getElementById('caption2');
+      const bouquetInteractive = document.getElementById('bouquetInteractive');
+      let box2Opened = false;
+
+      function openBox2() {
+        if (box2Opened) return;
+        box2Opened = true;
+        boxCard2.classList.add('box-opened');
+        status2.textContent = 'Opened';
+        caption2.textContent = 'Tap the bouquet anytime for falling petals';
+        const rect = boxCard2.getBoundingClientRect();
+        launchParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 'petals');
+      }
+
+      triggerBox2.addEventListener('click', openBox2);
+      triggerBox2.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openBox2();
+        }
+      });
+
+      bouquetInteractive.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const rect = bouquetInteractive.getBoundingClientRect();
+        launchParticles(rect.left + rect.width / 2, rect.top + 80, 'petals');
+      });
+
+      /* ---------- Box 03: Two-Step Love Letter Reveal ---------- */
+      const boxCard3 = document.getElementById('boxCard3');
+      const triggerBox3 = document.getElementById('triggerBox3');
+      const status3 = document.getElementById('status3');
+      const caption3 = document.getElementById('caption3');
+      const openLetterSachetBtn = document.getElementById('openLetterSachetBtn');
+      const letterModal = document.getElementById('letterModal');
+      const letterSheet = document.getElementById('letterSheet');
+      const closeLetterBtn = document.getElementById('closeLetterBtn');
+      const doneReadingBtn = document.getElementById('doneReadingBtn');
+      let box3Opened = false;
+
+      function openBox3() {
+        if (box3Opened) return;
+        box3Opened = true;
+        boxCard3.classList.add('box-opened');
+        status3.textContent = 'Opened';
+        caption3.textContent = 'Tap the sealed envelope to read your letter';
+        const rect = boxCard3.getBoundingClientRect();
+        launchParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 'confetti');
+      }
+
+      triggerBox3.addEventListener('click', openBox3);
+      triggerBox3.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openBox3();
+        }
+      });
+
+      function openLetterModal() {
+        letterModal.classList.remove('opacity-0', 'pointer-events-none');
+        letterSheet.classList.remove('scale-95', 'translate-y-4');
+        letterSheet.classList.add('scale-100', 'translate-y-0');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLetterModal() {
+        letterModal.classList.add('opacity-0', 'pointer-events-none');
+        letterSheet.classList.remove('scale-100', 'translate-y-0');
+        letterSheet.classList.add('scale-95', 'translate-y-4');
+        document.body.style.overflow = '';
+      }
+
+      openLetterSachetBtn.addEventListener('click', openLetterModal);
+      closeLetterBtn.addEventListener('click', closeLetterModal);
+      doneReadingBtn.addEventListener('click', () => {
+        closeLetterModal();
+        showToast('Saved in your scrapbook, my love');
+      });
+
+      letterModal.addEventListener('click', (e) => {
+        if (e.target === letterModal) {
+          closeLetterModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !letterModal.classList.contains('pointer-events-none')) {
+          closeLetterModal();
+        }
+      });
+
+      /* ---------- Flip Sticky Notes ---------- */
+      document.querySelectorAll('.flip-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('flipped');
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.classList.toggle('flipped');
+          }
+        });
+      });
+
+      /* ---------- Scrapbook Playlist (song1.mp3, song2.mp3, song3.mp3) ---------- */
+      const playlistContainer = document.getElementById('playlistContainer');
+
+      const songs = [
+        {
+          id: 'track-1',
+          title: 'Darling',
+          artist: 'D.O. / Kyungsoo',
+          src: 'song1.mp3',
+          lyric: `"Darling, I'm dreamin' 'bout you and your starry eyes\nYou take the whole world off my mind\nShinin' so bright every single time"`
+        },
+        {
+          id: 'track-2',
+          title: 'Libu-Libong Buwan',
+          artist: 'Kyle Raphael',
+          src: 'song2.mp3',
+          lyric: `"Baguhin man ng libu-libong buwan\nAng kulay ng kalangitan, pangako ko, hindi kita iiwan\nPangako 'yan"`
+        },
+        {
+          id: 'track-3',
+          title: 'Old Love',
+          artist: 'Putri Dahlia',
+          src: 'song3.mp3',
+          lyric: `"When I'm with you, it's like déjà vu\nI realize that dreams really come true\nWe keep on talking for the moment we live in\nLet's keep drinking 'til the moon disappear"`
+        }
+      ];
+
+      const audioPlayers = [];
+
+      function formatTime(secs) {
+        if (!Number.isFinite(secs) || secs < 0) return '0:00';
+        const m = Math.floor(secs / 60);
+        const s = Math.floor(secs % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      songs.forEach((song, idx) => {
+        const audio = new Audio(song.src);
+        audio.preload = 'metadata';
+        audioPlayers.push(audio);
+
+        const card = document.createElement('article');
+        card.className = 'relative bg-card border border-kraft/60 rounded-3xl p-6 shadow-sm flex flex-col justify-between space-y-5';
+
+        card.innerHTML = `
+          <div class="washi-tape ${idx === 1 ? 'washi-sage' : idx === 2 ? 'washi-rose' : ''}"></div>
+
+          <div class="flex items-center gap-4">
+            <div id="disc-${idx}" class="w-14 h-14 rounded-full bg-ink text-card flex items-center justify-center shrink-0 shadow-sm relative border-4 border-sand">
+              <div class="w-4 h-4 rounded-full bg-rosewood border-2 border-card"></div>
+            </div>
+            <div class="min-w-0">
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-rosewood">Track 0${idx + 1}</span>
+              <h3 class="font-serif text-lg font-semibold text-ink truncate">${song.title}</h3>
+              <p class="text-xs text-muted truncate">${song.artist}</p>
+            </div>
+          </div>
+
+          <blockquote class="bg-linen/90 border border-kraft/40 rounded-2xl p-4 font-hand text-xl text-ink leading-snug whitespace-pre-line">
+            ${song.lyric}
+          </blockquote>
+
+          <div class="space-y-2.5 pt-1">
+            <!-- Progress Bar -->
+            <div class="space-y-1">
+              <input id="seek-${idx}" type="range" min="0" max="100" value="0" aria-label="Seek ${song.title}" class="w-full accent-rosewood h-1.5 bg-sand rounded-lg cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-muted font-medium">
+                <span id="cur-${idx}">0:00</span>
+                <span id="dur-${idx}">0:00</span>
+              </div>
+            </div>
+
+            <!-- Controls & Optional Local Fallback -->
+            <div class="flex items-center justify-between gap-2">
+              <button id="playBtn-${idx}" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rosewood text-card text-xs font-semibold hover:bg-rosewoodDark transition">
+                <span id="playIcon-${idx}">▶</span>
+                <span id="playLabel-${idx}">Play</span>
+              </button>
+
+              <label class="cursor-pointer text-[11px] text-muted hover:text-ink underline underline-offset-2">
+                Load ${song.src}
+                <input id="fileFallback-${idx}" type="file" accept="audio/*" class="hidden" />
+              </label>
+            </div>
+
+            <p id="audioHint-${idx}" class="hidden text-[11px] text-rosewood leading-snug">
+              Place <code class="bg-sand px-1 rounded">${song.src}</code> in the same folder as <code class="bg-sand px-1 rounded">index.html</code> (or click "Load ${song.src}" to test now).
+            </p>
+          </div>
+        `;
+
+        playlistContainer.appendChild(card);
+
+        const discEl = card.querySelector(`#disc-${idx}`);
+        const seekEl = card.querySelector(`#seek-${idx}`);
+        const curEl = card.querySelector(`#cur-${idx}`);
+        const durEl = card.querySelector(`#dur-${idx}`);
+        const playBtn = card.querySelector(`#playBtn-${idx}`);
+        const playIcon = card.querySelector(`#playIcon-${idx}`);
+        const playLabel = card.querySelector(`#playLabel-${idx}`);
+        const fileFallback = card.querySelector(`#fileFallback-${idx}`);
+        const audioHint = card.querySelector(`#audioHint-${idx}`);
+
+        function setPlayingUI(isPlaying) {
+          if (isPlaying) {
+            discEl.classList.add('record-spinning');
+            playIcon.textContent = '❚❚';
+            playLabel.textContent = 'Pause';
+          } else {
+            discEl.classList.remove('record-spinning');
+            playIcon.textContent = '▶';
+            playLabel.textContent = 'Play';
+          }
+        }
+
+        audio.addEventListener('loadedmetadata', () => {
+          durEl.textContent = formatTime(audio.duration);
+          audioHint.classList.add('hidden');
+        });
+
+        audio.addEventListener('timeupdate', () => {
+          curEl.textContent = formatTime(audio.currentTime);
+          if (audio.duration) {
+            seekEl.value = (audio.currentTime / audio.duration) * 100;
+          }
+        });
+
+        audio.addEventListener('ended', () => {
+          setPlayingUI(false);
+          seekEl.value = 0;
+        });
+
+        audio.addEventListener('error', () => {
+          audioHint.classList.remove('hidden');
+          setPlayingUI(false);
+        });
+
+        playBtn.addEventListener('click', () => {
+          if (audio.paused) {
+            // Pause any other playing track first
+            audioPlayers.forEach((otherAudio, otherIdx) => {
+              if (otherIdx !== idx && !otherAudio.paused) {
+                otherAudio.pause();
+                document.getElementById(`disc-${otherIdx}`).classList.remove('record-spinning');
+                document.getElementById(`playIcon-${otherIdx}`).textContent = '▶';
+                document.getElementById(`playLabel-${otherIdx}`).textContent = 'Play';
+              }
+            });
+
+            audio.play().then(() => {
+              setPlayingUI(true);
+            }).catch(() => {
+              audioHint.classList.remove('hidden');
+              showToast(`Add ${song.src} to your folder to play`);
+            });
+          } else {
+            audio.pause();
+            setPlayingUI(false);
+          }
+        });
+
+        seekEl.addEventListener('input', () => {
+          if (audio.duration) {
+            audio.currentTime = (seekEl.value / 100) * audio.duration;
+          }
+        });
+
+        fileFallback.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const objectUrl = URL.createObjectURL(file);
+          audio.src = objectUrl;
+          audioHint.classList.add('hidden');
+          audio.play().then(() => setPlayingUI(true));
+          showToast(`Playing ${song.title}`);
+        });
+      });
+
+      /* ---------- Mini 3-Question Quiz ---------- */
+      const quizContainer = document.getElementById('quizContainer');
+      const quizFinalBanner = document.getElementById('quizFinalBanner');
+      const resetQuizBtn = document.getElementById('resetQuizBtn');
+
+      const quizQuestions = [
+        {
+          question: '1. What is my favorite hero in ML?',
+          options: ['Angela', 'Sora', 'Floryn'],
+          correctIndex: 0, // Angela troll answer!
+          isTroll: true,
+          trollReply: 'HAHAHA got you! I actually always used Angela secretly and never told you she was my real main since you started MLBB!'
+        },
+        {
+          question: '2. How did we first meet?',
+          options: [
+            'I messaged you first (trying to find a topic just to chat you)',
+            'You messaged me first',
+            'We met in real life'
+          ],
+          correctIndex: 0,
+          correctReply: 'Tama! I messaged you while you were making a project for the subject we both took (even though we were not classmates), just looking for a valid excuse to talk to you because I thought your photos were really pretty.',
+          wrongReply: 'Nice try, my baby, it was actually me who messaged you first! I asked about a project for our shared subject just to have a valid excuse to chat you because I thought your photos were really pretty.'
+        },
+        {
+          question: '3. What is my favorite food?',
+          options: ['Fried chicken', 'Spaghetti', 'Adobo'],
+          correctIndex: 0,
+          correctReply: 'Correct! Fried chicken always wins, my love.',
+          wrongReply: 'Close, my baby, it is actually Fried chicken! You already know I can never say no to it.'
+        }
+      ];
+
+      let answeredState = [null, null, null];
+
+      function renderQuiz() {
+        quizContainer.innerHTML = '';
+
+        quizQuestions.forEach((q, qIdx) => {
+          const chosenIdx = answeredState[qIdx];
+          const block = document.createElement('div');
+          block.className = 'bg-linen/80 border border-kraft/50 rounded-2xl p-5 space-y-3.5';
+
+          const title = document.createElement('h3');
+          title.className = 'font-serif text-base sm:text-lg font-semibold text-ink';
+          title.textContent = q.question;
+          block.appendChild(title);
+
+          const optionsWrap = document.createElement('div');
+          optionsWrap.className = 'grid grid-cols-1 gap-2.5';
+
+          q.options.forEach((optText, oIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+
+            let btnClasses = 'bg-card hover:bg-sand/80 border-kraft/60 text-ink';
+            if (chosenIdx !== null) {
+              if (oIdx === q.correctIndex) {
+                btnClasses = 'bg-sageSoft border-sage text-ink font-semibold';
+              } else if (oIdx === chosenIdx) {
+                btnClasses = 'bg-[#F9EAEA] border-rosewood text-ink';
+              } else {
+                btnClasses = 'bg-card/60 border-kraft/30 text-muted';
+              }
+            }
+
+            btn.className = `w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-center justify-between gap-3 ${btnClasses}`;
+
+            const labelSpan = document.createElement('span');
+            labelSpan.textContent = optText;
+            btn.appendChild(labelSpan);
+
+            if (chosenIdx !== null && oIdx === q.correctIndex) {
+              const badge = document.createElement('span');
+              badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sage text-card shrink-0';
+              badge.textContent = q.isTroll ? 'Real Main' : 'Correct';
+              btn.appendChild(badge);
+            }
+
+            btn.addEventListener('click', () => {
+              answeredState[qIdx] = oIdx;
+              const rect = btn.getBoundingClientRect();
+              if (oIdx === q.correctIndex || q.isTroll) {
+                launchParticles(rect.left + rect.width / 2, rect.top, 'confetti');
+              }
+              renderQuiz();
+            });
+
+            optionsWrap.appendChild(btn);
+          });
+
+          block.appendChild(optionsWrap);
+
+          if (chosenIdx !== null) {
+            const feedback = document.createElement('p');
+            feedback.className = 'text-xs sm:text-sm text-ink/90 bg-card border border-kraft/40 rounded-xl p-3.5 leading-relaxed';
+
+            if (q.isTroll) {
+              feedback.textContent = q.trollReply;
+            } else if (chosenIdx === q.correctIndex) {
+              feedback.textContent = q.correctReply;
+            } else {
+              feedback.textContent = q.wrongReply;
+            }
+
+            block.appendChild(feedback);
+          }
+
+          quizContainer.appendChild(block);
+        });
+
+        const allAnswered = answeredState.every((val) => val !== null);
+        if (allAnswered) {
+          quizFinalBanner.classList.remove('hidden');
+        } else {
+          quizFinalBanner.classList.add('hidden');
+        }
+      }
+
+      resetQuizBtn.addEventListener('click', () => {
+        answeredState = [null, null, null];
+        renderQuiz();
+      });
+
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
