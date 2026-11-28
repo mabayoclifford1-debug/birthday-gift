@@ -1171,8 +1171,10 @@
       }
 
       songs.forEach((song, idx) => {
-        const audio = new Audio(song.src);
-        audio.preload = 'metadata';
+        // Initialize audio element with preload="auto" so tracks begin buffering cleanly
+        const audio = new Audio();
+        audio.preload = 'auto';
+        audio.src = song.src;
         audioPlayers.push(audio);
 
         const card = document.createElement('article');
@@ -1267,6 +1269,7 @@
         });
 
         audio.addEventListener('error', () => {
+          console.warn(`Audio element error for ${song.src}:`, audio.error);
           audioHint.classList.remove('hidden');
           setPlayingUI(false);
         });
@@ -1283,11 +1286,19 @@
               }
             });
 
+            // Reload source if a previous media decode/network error occurred
+            if (audio.error) {
+              audio.load();
+            }
+
             audio.play().then(() => {
+              audioHint.classList.add('hidden');
               setPlayingUI(true);
-            }).catch(() => {
+            }).catch((err) => {
+              console.error(`Audio play failed for ${song.src}:`, err, audio.error);
               audioHint.classList.remove('hidden');
-              showToast(`Add ${song.src} to your folder to play`);
+              setPlayingUI(false);
+              showToast(err && err.message ? err.message : `Could not play ${song.src}`);
             });
           } else {
             audio.pause();
